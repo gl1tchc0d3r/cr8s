@@ -5,6 +5,8 @@ edition = "2024"
 
 [dependencies]
 rocket = { version = "0.5.1", features = ["json"] }
-diesel = { version = "2.2.0", features = ["chrono"] }
-diesel-async = { version = "0.6.1", features = ["postgres"] }
-chrono = "0.4.42"
+rocket_db_pools = {version = "0.2.0", features = ["diesel_postgres"] }
+diesel = { version = "2.1.1", features = ["chrono"] }
+diesel-async = { version = "0.4.1", features = ["postgres"] }
+chrono = { version = "0.4.42", features = ["serde"] }
+serde = "1.0"

@@ -1,13 +1,9 @@
-use crate::repositories::RustaceanRepository;
-use rocket::{
-    http::Status,
-    response::status::Custom,
-    serde::json::{Value, json},
-};
-use rocket_db_pools::{Connection, Database};
+use crate::rocket_routes::rustaceans::get_rustaceans;
+use rocket_db_pools::Database;
 
 mod models;
 mod repositories;
+mod rocket_routes;
 mod schema;
 
 #[derive(Database)]
@@ -21,12 +17,4 @@ async fn main() {
         .attach(DbConn::init())
         .launch()
         .await;
-}
-
-#[rocket::get("/rustaceans")]
-async fn get_rustaceans(mut db: Connection<DbConn>) -> Result<Value, Custom<Value>> {
-    RustaceanRepository::find_multiple(&mut db, 100)
-        .await
-        .map(|rustaceans| json!(rustaceans))
-        .map_err(|_| Custom(Status::InternalServerError, json!("Error")))
 }

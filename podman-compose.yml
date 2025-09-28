@@ -1,0 +1,23 @@
+version: '3.3'
+
+services:
+  postgres:
+    image: docker.io/library/postgres:latest
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=app_db
+    command: ["postgres", "-c", "log_statement=all"]
+
+  redis:
+    image: docker.io/library/redis:latest
+
+  app:
+    build: .
+    dockerfile: Containerfile
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres/app_db
+    ports:
+      - 8000:8000
+    volumes:
+      - ./:/app/
